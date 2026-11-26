@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT Hostel | Student Portal</title>
+<link rel="stylesheet" href="student.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-campus"></div>
+<div class="brand">
+<div class="brand-logo">C</div>
+<div class="brand-text">
+<h2>CIT HOSTEL</h2>
+<span>STUDENT PORTAL</span>
+</div>
+</div>
+<div class="sidebar-divider"></div>
+<nav class="navigation">
+<p class="nav-title">MAIN MENU</p>
+<a href="#dashboard" class="nav-link active" data-section="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+<a href="#room" class="nav-link" data-section="room"><span class="nav-icon">▦</span><span>My Room</span></a>
+<a href="#profile" class="nav-link" data-section="profile"><span class="nav-icon">♙</span><span>My Profile</span></a>
+<p class="nav-title second-title">HOSTEL</p>
+<a href="#complaints" class="nav-link" data-section="complaints"><span class="nav-icon">⚠</span><span>Complaints</span></a>
+<a href="#notifications" class="nav-link" data-section="notifications"><span class="nav-icon">♢</span><span>Notifications</span></a>
+<p class="nav-title second-title">SYSTEM</p>
+<a href="#settings" class="nav-link" data-section="settings"><span class="nav-icon">⚙</span><span>Settings</span></a>
+</nav>
+<div class="sidebar-bottom">
+<div class="hostel-status"><div class="status-dot"></div><div><strong>Hostel System</strong><span>Online</span></div></div>
+<div class="student-profile-mini">
+<div class="student-avatar-large" id="sidebarAvatar">S</div>
+<div class="student-mini-info"><strong id="sidebarStudentName">Student</strong><span>CIT Hostel</span></div>
+<button class="logout-mini" id="studentLogoutButton" type="button">Logout</button>
+</div>
+</div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="main-content">
+<header class="topbar">
+<button class="mobile-menu" id="mobileMenuButton">☰</button>
+<div class="page-location"><span>HOSTEL PORTAL</span><span class="location-separator">/</span><strong id="pageTitle">Dashboard</strong></div>
+<div class="topbar-actions">
+<button class="top-icon" id="refreshButton" title="Refresh">↻</button>
+<button class="top-icon notification-button" data-section="notifications" title="Notifications">♢</button>
+<button class="top-profile" id="topProfileButton" type="button" title="Open My Profile">
+<div class="student-avatar-small" id="topAvatar">S</div>
+<div class="top-profile-text"><strong id="topStudentName">Student</strong><span id="topStudentRoom">Room --</span></div>
+<span class="profile-arrow">▾</span>
+</button>
+</div>
+</header>
+<section class="page-section dashboard-section active" id="dashboard">
+<div class="welcome-section">
+<div class="welcome-content"><span class="welcome-label">CHENNAI INSTITUTE OF TECHNOLOGY</span><h1>Welcome, <span id="welcomeStudentName">Student</span> 👋</h1><p>Here's your hostel information at a glance.</p></div>
+<div class="welcome-date"><span class="date-icon">◷</span><div><span>Today</span><strong id="currentDate">Loading...</strong></div></div>
+</div>
+<div class="student-stats-grid">
+<div class="student-stat-card"><div class="student-stat-icon blue">▦</div><span class="student-stat-label">MY ROOM</span><strong id="dashboardRoom">--</strong><p id="dashboardFloor">Floor --</p></div>
+<div class="student-stat-card"><div class="student-stat-icon purple">♙</div><span class="student-stat-label">ROOMMATES</span><strong id="dashboardRoommates">0</strong><p>Other students</p></div>
+<div class="student-stat-card"><div class="student-stat-icon green">✓</div><span class="student-stat-label">ROOM STATUS</span><strong id="dashboardRoomStatus">--</strong><p>Current availability</p></div>
+<div class="student-stat-card"><div class="student-stat-icon orange">⌂</div><span class="student-stat-label">DEPARTMENT</span><strong id="dashboardDepartment">--</strong><p>Academic department</p></div>
+</div>
+<div class="student-dashboard-grid">
+<div class="student-card room-summary-card">
+<div class="card-header"><div><span class="card-eyebrow">YOUR HOSTEL ROOM</span><h2>Room Overview</h2></div><a href="#room" class="view-link" data-section="room">View Details →</a></div>
+<div class="room-overview-content"><div class="room-big-number"><span>ROOM</span><strong id="overviewRoomNumber">--</strong></div><div class="room-overview-info"><div class="info-row"><span>Floor</span><strong id="overviewFloor">--</strong></div><div class="info-row"><span>Capacity</span><strong id="overviewCapacity">0 beds</strong></div><div class="info-row"><span>Occupied</span><strong id="overviewOccupied">0 beds</strong></div><div class="info-row"><span>Available</span><strong id="overviewAvailable">0 beds</strong></div></div></div>
+<div class="room-progress"><div class="room-progress-bar" id="overviewProgress"></div></div><div class="progress-caption"><span>Room occupancy</span><strong id="overviewPercentage">0%</strong></div>
+</div>
+<div class="student-card profile-summary-card">
+<div class="card-header"><div><span class="card-eyebrow">STUDENT INFORMATION</span><h2>My Profile</h2></div><a href="#profile" class="view-link" data-section="profile">View Profile →</a></div>
+<div class="profile-summary"><div class="profile-avatar" id="dashboardAvatar">S</div><div class="profile-summary-info"><h3 id="dashboardStudentName">Student</h3><span id="dashboardEmail">Email not available</span></div></div>
+<div class="profile-info-list"><div><span>Department</span><strong id="dashboardProfileDepartment">--</strong></div><div><span>Phone</span><strong id="dashboardPhone">--</strong></div></div>
+</div>
+</div>
+</section>
+<section class="page-section content-section" id="room">
+<div class="section-heading"><div><span class="section-eyebrow">HOSTEL ACCOMMODATION</span><h2>My Room</h2><p>View your room capacity, occupancy and assigned roommates.</p></div></div>
+<div class="my-room-layout">
+<div class="room-main-card">
+<div class="room-main-top"><div><span class="room-label">ROOM NUMBER</span><h2 id="myRoomNumber">--</h2><p id="myRoomFloor">Floor --</p></div><span class="room-status-badge" id="myRoomStatus">--</span></div>
+<div class="room-capacity-section"><div class="capacity-heading"><div><span>ROOM OCCUPANCY</span><strong id="myRoomOccupiedText">0 / 0</strong></div><strong id="myRoomPercentage">0%</strong></div><div class="large-progress"><div class="large-progress-bar" id="myRoomProgress"></div></div><div class="capacity-bottom"><span><i class="green-dot"></i>Available beds: <strong id="myRoomAvailable">0</strong></span><span>Total capacity: <strong id="myRoomCapacity">0</strong></span></div></div>
+<div class="room-meta-grid"><div class="room-meta"><span>ROOM NUMBER</span><strong id="roomMetaNumber">--</strong></div><div class="room-meta"><span>FLOOR</span><strong id="roomMetaFloor">--</strong></div><div class="room-meta"><span>CAPACITY</span><strong id="roomMetaCapacity">0</strong></div><div class="room-meta"><span>OCCUPIED</span><strong id="roomMetaOccupied">0</strong></div></div>
+</div>
+<div class="roommates-card"><div class="card-header"><div><span class="card-eyebrow">ROOM RESIDENTS</span><h2>Roommates</h2></div><span class="roommate-count" id="roommateCount">0</span></div><div class="roommates-list" id="roommatesList"></div><div class="roommates-empty" id="roommatesEmpty"><div>♙</div><p>No other students are currently assigned to this room.</p></div></div>
+</div>
+</section>
+<section class="page-section content-section" id="profile">
+<div class="section-heading"><div><span class="section-eyebrow">STUDENT ACCOUNT</span><h2>My Profile</h2><p>Your registered information in the hostel management system.</p></div></div>
+<div class="profile-page-grid">
+<div class="profile-main-card"><div class="profile-cover"><div class="profile-page-avatar" id="profileAvatar">S</div></div><div class="profile-page-content"><h2 id="profileName">Student</h2><p id="profileEmail">Email not available</p><span class="profile-active-badge">● HOSTEL RESIDENT</span><div class="profile-details-grid">
+<div class="profile-detail"><span>FULL NAME</span><strong id="profileDetailName">--</strong></div><div class="profile-detail"><span>EMAIL</span><strong id="profileDetailEmail">--</strong></div><div class="profile-detail"><span>PHONE</span><strong id="profileDetailPhone">--</strong></div><div class="profile-detail"><span>DEPARTMENT</span><strong id="profileDetailDepartment">--</strong></div><div class="profile-detail"><span>ROOM NUMBER</span><strong id="profileDetailRoom">--</strong></div><div class="profile-detail"><span>HOSTEL STATUS</span><strong class="green-text">ACTIVE</strong></div>
+</div></div></div>
+<div class="profile-side-card"><span class="card-eyebrow">ACCOUNT STATUS</span><div class="account-status-icon">✓</div><h3>Hostel Account Active</h3><p>Your student record is currently registered in the hostel management system.</p><div class="account-line"></div><div class="account-item"><span>Room Allocation</span><strong id="profileAllocationStatus">--</strong></div><div class="account-item"><span>System Access</span><strong>ACTIVE</strong></div></div>
+</div>
+</section>
+<section class="page-section content-section" id="complaints">
+<div class="section-heading">
+<div><span class="section-eyebrow">HOSTEL SERVICES</span><h2>Complaints</h2><p>Submit a hostel complaint and keep track of complaints submitted from this portal.</p></div>
+<button class="primary-button complaint-open-button" id="newComplaintButton" type="button">+ New Complaint</button>
+</div>
+<div class="complaints-layout">
+<div class="complaint-form-card">
+<div class="card-header"><div><span class="card-eyebrow">SUBMIT ISSUE</span><h2>New Complaint</h2></div><span class="complaint-required">Required</span></div>
+<form id="complaintForm">
+<div class="form-group"><label for="complaintCategory">Category</label><select id="complaintCategory" required><option value="">Select category</option><option>Electrical</option><option>Plumbing</option><option>Room / Furniture</option><option>Cleanliness</option><option>Wi-Fi / Internet</option><option>Food / Mess</option><option>Security</option><option>Other</option></select></div>
+<div class="form-group"><label for="complaintSubject">Subject</label><input type="text" id="complaintSubject" maxlength="80" placeholder="Example: Room fan is not working" required></div>
+<div class="form-group"><label for="complaintDescription">Description</label><textarea id="complaintDescription" maxlength="500" placeholder="Describe the issue clearly..." required></textarea></div>
+<div class="complaint-student-info"><span>Submitting as</span><strong id="complaintStudentName">Student</strong><span id="complaintStudentRoom">Room --</span></div>
+<button class="primary-button" type="submit">Submit Complaint</button>
+</form>
+</div>
+<div class="complaint-history-card">
+<div class="card-header"><div><span class="card-eyebrow">YOUR REQUESTS</span><h2>Complaint History</h2></div><span class="complaint-count" id="complaintCount">0</span></div>
+<div id="complaintList" class="complaint-list"></div>
+<div id="complaintEmpty" class="complaint-empty"><div>✓</div><h3>No Complaints</h3><p>You have not submitted any hostel complaints yet.</p></div>
+</div>
+</div>
+</section>
+<section class="page-section content-section" id="notifications">
+<div class="section-heading"><div><span class="section-eyebrow">HOSTEL SERVICES</span><h2>Notifications</h2><p>Important hostel announcements and updates will appear here.</p></div></div>
+<div class="service-card"><div class="service-icon">♢</div><span class="section-eyebrow">HOSTEL NOTIFICATIONS</span><h2>No Notifications</h2><p>There are currently no notifications available for your student account.</p><div class="service-status neutral">UP TO DATE</div></div>
+</section>
+<section class="page-section content-section" id="settings">
+<div class="section-heading"><div><span class="section-eyebrow">ACCOUNT PREFERENCES</span><h2>Settings</h2><p>Manage your student portal preferences.</p></div></div>
+<div class="settings-list">
+<div class="student-setting-card"><div class="setting-icon">🔔</div><div><span>NOTIFICATIONS</span><h3>Portal Notifications</h3><p>Allow the portal to remember your notification preference.</p></div><label class="switch"><input type="checkbox" id="notificationSetting" checked><span></span></label></div>
+<div class="student-setting-card"><div class="setting-icon">🎨</div><div><span>APPEARANCE</span><h3>Dark / Light Mode</h3><p>Switch between the premium dark interface and a clean light interface.</p></div><label class="switch"><input type="checkbox" id="themeSetting"><span></span></label></div>
+<div class="student-setting-card"><div class="setting-icon">🔐</div><div><span>ACCOUNT</span><h3>Student Access</h3><p>Your hostel account is linked to your registered student record.</p></div><span class="setting-status">SECURE</span></div>
+</div>
+</section>
+</main>
+</div>
+<div class="student-setup-modal" id="studentSetupModal">
+<div class="setup-overlay"></div>
+<div class="setup-box">
+<div class="setup-logo">C</div><span class="section-eyebrow">CIT HOSTEL</span><h2>Student Portal</h2><p>Sign in using the email and password registered with the hostel.</p>
+<form id="studentSetupForm"><div class="form-group"><label for="studentLookupEmail">Registered Email</label><input type="email" id="studentLookupEmail" placeholder="dinesh@gmail.com" required></div><div class="form-group"><label for="studentLookupPassword">Password</label><input type="password" id="studentLookupPassword" placeholder="Enter password" required></div><button type="submit" class="primary-button">Sign In</button></form>
+<div class="setup-message" id="setupMessage"></div><div class="setup-note">Access is allowed only when the email and password match a registered student who has a room allocated.</div>
+</div>
+</div>
+<div class="toast" id="toast"><div class="toast-icon">✓</div><div><strong id="toastTitle">Success</strong><span id="toastMessage">Operation completed.</span></div></div>
+<script src="student.js"></script>
+</body>
+</html>

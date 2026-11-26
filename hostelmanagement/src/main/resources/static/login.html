@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CIT Hostel | Login</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="login-page">
+<div class="login-campus"></div>
+<div class="login-shell">
+<div class="login-brand"><div class="brand-logo">C</div><div><h1>CIT HOSTEL</h1><span>HOSTEL MANAGEMENT SYSTEM</span></div></div>
+<div class="login-card">
+<div class="login-heading"><span class="eyebrow">CHENNAI INSTITUTE OF TECHNOLOGY</span><h2 id="loginTitle">Welcome Back</h2><p id="loginSubtitle">Choose your portal to continue.</p></div>
+<div class="role-grid" id="roleGrid"><button class="role-card" id="studentRole" type="button"><span class="role-icon">♙</span><strong>Student</strong><small>Student Portal</small></button><button class="role-card" id="adminRole" type="button"><span class="role-icon">⚙</span><strong>Admin</strong><small>Administration Portal</small></button></div>
+<div class="login-form-wrap" id="studentLoginWrap" hidden>
+<form id="studentLoginForm"><div class="field"><label for="loginEmail">Registered Email</label><input id="loginEmail" type="email" placeholder="student@example.com" autocomplete="username" required></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required></div><button class="primary-button" type="submit">Login as Student</button></form>
+<button class="back-button" id="backFromStudent" type="button">← Choose another portal</button>
+</div>
+<div class="login-form-wrap" id="adminLoginWrap" hidden>
+<form id="adminLoginForm"><div class="field"><label for="adminPassword">Administrator Password</label><input id="adminPassword" type="password" placeholder="Enter admin password" autocomplete="current-password" required></div><button class="primary-button" type="submit">Unlock Admin Portal</button></form>
+<button class="back-button" id="backFromAdmin" type="button">← Choose another portal</button>
+</div>
+<div class="login-message" id="loginMessage"></div>
+<div class="login-footer">CIT Hostel Management · Secure Portal Access</div>
+</div>
+</div>
+</div>
+<script src="login.js"></script>
+</body>
+</html>
