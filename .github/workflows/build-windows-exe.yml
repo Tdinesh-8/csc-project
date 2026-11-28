@@ -1,0 +1,55 @@
+name: Build Hostel Management EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build Spring Boot application
+        working-directory: hostelmanagement
+        run: .\\mvnw.cmd -B -DskipTests package
+
+      - name: Prepare application files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force package-input, launcher-classes
+          Copy-Item hostelmanagement/target/hostelmanagement-0.0.1-SNAPSHOT.jar package-input/
+          javac -d launcher-classes hostelmanagement/installer/Launcher.java
+          jar --create --file package-input/launcher.jar --main-class Launcher -C launcher-classes .
+
+      - name: Create Windows installer
+        shell: pwsh
+        run: |
+          jpackage `
+            --type exe `
+            --input package-input `
+            --dest dist `
+            --name HostelManagement `
+            --main-jar launcher.jar `
+            --main-class Launcher `
+            --app-version 1.0.0 `
+            --win-menu `
+            --win-shortcut
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hostel-Management-Windows-Installer
+          path: dist/*.exe
+          if-no-files-found: error
