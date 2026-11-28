@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -24,6 +24,11 @@ jobs:
       - name: Build Spring Boot application
         working-directory: hostelmanagement
         run: .\\mvnw.cmd -B -DskipTests package
+
+      - name: Build a complete Java runtime
+        shell: pwsh
+        run: |
+          jlink --add-modules ALL-MODULE-PATH --strip-debug --no-header-files --no-man-pages --output runtime-image
 
       - name: Prepare application files
         shell: pwsh
@@ -43,7 +48,8 @@ jobs:
             --name HostelManagement `
             --main-jar launcher.jar `
             --main-class Launcher `
-            --app-version 1.0.0 `
+            --runtime-image runtime-image `
+            --app-version 1.0.1 `
             --win-menu `
             --win-shortcut
 
